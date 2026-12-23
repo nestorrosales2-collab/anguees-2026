@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANGUEES 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1c1c1c;--mut:#6b6b6b;--gold:#e5231b;--line:#1c1c1c;--soft:#f3f1ec;--lead:#ffe3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--ink:#f4f1ea;--mut:#a5a5a5;--gold:#ff5a4f;--line:#f4f1ea;--soft:#1f1f1f;--lead:#4a2320}}
+:root[data-theme="dark"]{--bg:#141414;--ink:#f4f1ea;--mut:#a5a5a5;--gold:#ff5a4f;--line:#f4f1ea;--soft:#1f1f1f;--lead:#4a2320}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif;font-size:1.05rem;line-height:1.35}
+#bg{max-width:480px;margin:0 auto;padding:14px 14px 0}
+#bg svg{display:block;width:100%;height:auto;border:2.5px solid var(--line);border-radius:18px 6px 20px 8px;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:6px 14px 40px}
+header{text-align:center;padding:12px 0 6px}
+h1{font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-weight:400;font-size:3rem;margin:0;letter-spacing:.06em}
+h1 span{color:var(--gold)}
+header p{margin:6px 0 0;color:var(--mut)}
+#status{margin:12px 0;padding:10px 12px;border:2px dashed var(--line);border-radius:10px;font-size:.95rem;color:var(--mut)}
+.wrap{overflow-x:auto;border:2.5px solid var(--line);border-radius:18px 6px 20px 8px;background:var(--bg)}
+table{border-collapse:collapse;min-width:100%}
+th,td{border:1px solid var(--line);text-align:center;padding:4px}
+th{font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-weight:400;text-transform:uppercase;font-size:.95rem;line-height:1.1;padding:8px 4px;min-width:92px;color:#1c1c1c}
+th.nm,td.nm{position:sticky;left:0;z-index:1;text-align:left;min-width:96px;padding:6px 10px;background:var(--soft);color:var(--ink);font-size:1.1rem}
+th.nm{background:#d8dee8;color:#1c1c1c}
+td{height:52px}
+td.lead{background:var(--lead)}
+.x{width:28px;height:28px;padding:0;border:2px solid var(--line);border-radius:6px;background:transparent;color:var(--gold);font:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+.x.on{background:var(--gold);color:#fff}
+.x:disabled{opacity:.35;cursor:default}
+td small{display:block;font-size:.8rem;color:var(--mut);line-height:1;min-height:.8rem}
+#intro{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:gone 0s 5s forwards}
+@keyframes gone{to{visibility:hidden;opacity:0}}
+#intro .pn{position:absolute;top:0;bottom:0;width:50%;background:#3f6e52;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+#intro .l{left:0;border-right:3px solid #1c1c1c}
+#intro .r{right:0;border-left:3px solid #1c1c1c}
+#intro .tx{position:relative;text-align:center;color:#fff;padding:0 20px;animation:fin .9s ease both;transition:opacity .4s}
+#intro .a{font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:2.8rem;letter-spacing:.12em;margin:0}
+#intro .b{font-size:1.5rem;margin:4px 0 10px}
+#intro .c{font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:3.4rem;font-weight:400;letter-spacing:.06em;margin:0}
+#intro .c span{color:#ffd84a}
+#intro small{display:block;margin-top:26px;font-size:1rem;opacity:.8}
+#intro.open .l{transform:translateX(-101%)}
+#intro.open .r{transform:translateX(101%)}
+#intro.open .tx{opacity:0}
+@keyframes fin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro .pn{transition:none}#intro .tx{animation:none}}
+#doll,#head{transform-box:fill-box;transform-origin:50% 100%}
+#doll{animation:sway 3.4s ease-in-out infinite}
+#head{animation:nod 2.1s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateX(-2px)}30%{transform:rotate(5deg) translateX(3px)}55%{transform:rotate(2deg) translateX(1px)}80%{transform:rotate(-5deg) translateX(-3px)}}
+@keyframes nod{0%,100%{transform:rotate(6deg)}35%{transform:rotate(-9deg)}70%{transform:rotate(3deg)}}
+#arm{transform-box:fill-box;transform-origin:0% 100%;animation:drink 14s ease-in-out infinite}
+#bub{opacity:0;animation:ask 14s linear infinite}
+@keyframes drink{0%,6%{transform:rotate(0)}13%{transform:rotate(-70deg)}19%{transform:rotate(-78deg)}25%,33%{transform:rotate(0)}38%{transform:rotate(-70deg)}44%{transform:rotate(-80deg)}50%{transform:rotate(0)}58%{transform:rotate(-43deg)}63%{transform:rotate(-30deg)}68%{transform:rotate(-55deg)}73%{transform:rotate(-30deg)}78%{transform:rotate(-25deg)}84%,100%{transform:rotate(0)}}
+@keyframes ask{0%,56%{opacity:0}58%,80%{opacity:1}84%,100%{opacity:0}}
+#beer{transform-box:fill-box;transform-origin:50% 100%;animation:level 14s ease-in-out infinite}
+#foam{animation:foam 14s ease-in-out infinite}
+@keyframes level{0%,13%{transform:scaleY(1)}20%,38%{transform:scaleY(.62)}45%,79%{transform:scaleY(.25)}80%,100%{transform:scaleY(1)}}
+@keyframes foam{0%,13%{transform:translateY(0)}20%,38%{transform:translateY(11px)}45%,79%{transform:translateY(22px)}80%,100%{transform:translateY(0)}}
+#mug{animation:mugvis 14s linear infinite}
+#wmug{animation:wmug 14s linear infinite}
+#waiter{transform-box:fill-box;transform-origin:50% 50%;animation:serve 14s ease-in-out infinite}
+@keyframes mugvis{0%,65%{opacity:1}66%,79%{opacity:0}80%,100%{opacity:1}}
+@keyframes wmug{0%,79%{opacity:1}80%,99%{opacity:0}100%{opacity:1}}
+@keyframes serve{0%,50%{opacity:0;transform:translateX(-205px) scaleX(-1)}53%{opacity:1;transform:translateX(-205px) scaleX(-1)}77%{opacity:1;transform:translateX(37px) scaleX(-1)}78%,82%{opacity:1;transform:translateX(0) scaleX(1)}96%{opacity:1;transform:translateX(-242px) scaleX(1)}97%,100%{opacity:0;transform:translateX(-242px) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#doll,#head,#arm,#beer,#foam,#mug,#wmug{animation:none}#waiter{display:none}}
+#me{margin:12px 0;font-size:1.15rem}#me select{padding:10px;border:2px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--bg);color:var(--ink);font:inherit}
+#sendrow{text-align:center;margin:18px 0}#send{padding:12px 22px;border:0;border-radius:4px 12px 4px 12px;background:var(--gold);color:#fff;font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:1.3rem;letter-spacing:.04em;cursor:pointer}#send:disabled{opacity:.4;cursor:default}
+#cards{max-width:640px;margin:0 auto}
+.card{border:2.5px solid var(--line);border-radius:18px 6px 20px 8px;padding:12px 14px;margin:14px 0;background:var(--bg)}
+.card h2{font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.7rem;letter-spacing:.04em;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 18px;border:2.5px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--bg);color:var(--ink);font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:1.35rem;cursor:pointer}
+.chip.on{background:var(--gold);color:#fff}
+.chip:disabled{opacity:.35;cursor:default}
+#thx{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(255,255,255,.88)}
+#thx.show{display:flex}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #thx{background:rgba(20,20,20,.88)}}
+:root[data-theme="dark"] #thx{background:rgba(20,20,20,.88)}
+.thxbox{width:100%;max-width:400px;background:var(--bg);border:2.5px solid var(--line);border-radius:18px 6px 20px 8px;padding:10px 10px 16px;text-align:center}
+#thxsvg{display:block;width:100%;height:auto}
+#thxbub{transform-box:fill-box;transform-origin:10% 100%;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+#thx #arm{animation:none;transform:rotate(-15deg)}
+#thx #mug,#thx #beer,#thx #foam{animation:none;opacity:1}
+#thxok{padding:10px 26px;border:0;border-radius:4px 12px 4px 12px;background:var(--gold);color:#fff;font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:1.4rem;letter-spacing:.04em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#thxbub{animation:none}}
+.tabs{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.tab{padding:8px 22px;border:2.5px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--bg);color:var(--ink);font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:1.3rem;cursor:pointer}
+.tab.on{background:var(--gold);color:#fff}
+#pr{max-width:640px;margin:0 auto}
+#pinbox{text-align:center;margin:14px 0;font-size:1.15rem}
+#pin{padding:10px;width:150px;border:2px solid var(--line);border-radius:12px 4px 12px 4px;background:var(--bg);color:var(--ink);font:inherit;text-align:center;letter-spacing:.3em}
+#seeres{padding:10px 20px;border:0;border-radius:4px 12px 4px 12px;background:var(--gold);color:#fff;font-family:'Gochi Hand','Comic Sans MS',cursive,sans-serif;font-size:1.25rem;cursor:pointer}
+#resmsg{text-align:center;color:var(--mut);margin:6px 0 12px}
+.rr{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:1.1rem}
+.rr .n{width:32%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr .b{flex:1;height:14px;border:2px solid var(--line);border-radius:7px 3px 7px 3px;overflow:hidden}
+.rr .b i{display:block;height:100%;background:var(--line);opacity:.35}
+.rr.lead .b i{background:var(--gold);opacity:1}
+.rr .c{width:26px;text-align:right}
+</style></head>
+<body>
+<div id="intro" role="presentation"><div class="pn l"></div><div class="pn r"></div><div class="tx"><p class="a">EL PASILLO</p><p class="b">patrocina los premios</p><h2 class="c">ANGUEES <span>2026</span></h2><small>toca para entrar</small></div></div>
+<div id="bg"><svg viewBox="0 130 400 420" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="0" y="190" width="400" height="330" fill="#f1e6cc" stroke="none"/>
+<rect x="0" y="520" width="400" height="80" fill="#e4e0d8" stroke="none"/>
+<path d="M0 520H400"/>
+<path d="M10 240h40M60 285h50M300 232h60M330 300h50M20 335h30M140 212h50" stroke-width="2" opacity=".4"/>
+<path d="M0 140H400V195H0Z" fill="#3f6e52"/>
+<path d="M0 195q25 22 50 0q25 22 50 0q25 22 50 0q25 22 50 0q25 22 50 0q25 22 50 0q25 22 50 0q25 22 50 0" fill="#3f6e52"/>
+<text x="200" y="178" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="30" fill="#fff" stroke="none" letter-spacing="3">EL PASILLO</text>
+<rect x="24" y="235" width="92" height="285" fill="#5a3d26"/>
+<rect x="150" y="250" width="90" height="100" fill="#7b5a3b"/><path d="M195 250v100M150 300h90"/>
+<path d="M250 415h130v10H250z" fill="#c9803a"/><path d="M300 425l-30 35"/>
+<ellipse cx="282" cy="414" rx="20" ry="5" fill="#2f6f6a"/><ellipse cx="274" cy="410" rx="5" ry="2.5" fill="#d9b27c" stroke-width="1.5"/><ellipse cx="283" cy="409" rx="5" ry="2.5" fill="#d9b27c" stroke-width="1.5"/><ellipse cx="291" cy="411" rx="5" ry="2.5" fill="#d9b27c" stroke-width="1.5"/>
+<ellipse cx="346" cy="414" rx="24" ry="5" fill="#fff"/><circle cx="333" cy="410" r="3.2" fill="#8a9a2b" stroke-width="1.5"/><circle cx="340" cy="409" r="3.2" fill="#8a9a2b" stroke-width="1.5"/><circle cx="347" cy="410" r="3.2" fill="#8a9a2b" stroke-width="1.5"/><circle cx="354" cy="409" r="3.2" fill="#8a9a2b" stroke-width="1.5"/><circle cx="361" cy="410" r="3.2" fill="#8a9a2b" stroke-width="1.5"/><circle cx="344" cy="406" r="3.2" fill="#8a9a2b" stroke-width="1.5"/>
+<path d="M316 446l-6 74M348 446l6 74M332 446v74"/><rect x="306" y="436" width="52" height="10" fill="#f4f1e6"/>
+<g id="doll"><path d="M190 470l-4 48M212 470l4 48"/><path d="M178 520h16M208 520h16" stroke="#e0701f" stroke-width="7"/>
+<path d="M172 438h56l4 40h-30l-2-14-2 14h-30z" fill="#cdbcf0"/>
+<path d="M170 380h60v62h-60z" fill="#fff"/>
+<path d="M170 388q-18 22-14 52"/>
+<g id="head"><path d="M200 380v-10"/><path d="M200 372c-18-6-20-50-14-76c8-10 24-10 28 0c6 26 4 70-14 76z" fill="#f6c995"/>
+<path d="M196 330q6 6 12 0"/><circle cx="206" cy="312" r="2.4" fill="#1c1c1c"/><circle cx="195" cy="314" r="1.6" fill="#1c1c1c"/>
+</g><g id="arm"><path d="M230 388q22 4 26-22"/><g id="mug"><path d="M248 340h24v32h-24z" fill="#fffdf2"/><rect id="beer" x="249.5" y="341.5" width="21" height="29" fill="#f2b92b" stroke="none"/><path d="M272 348q14 4 0 18"/><path id="foam" d="M246 340q6-10 12-4q6-8 14 0v4h-26z" fill="#fff"/></g></g></g>
+<g id="waiter"><path d="M294 440h36l3 78h-13l-8-52-8 52h-13z" fill="#3b5998"/><path d="M290 520h16M318 520h16" stroke="#d9534f" stroke-width="6"/><path d="M292 382h40v62h-40z" fill="#f2c14e"/><path d="M306 382q6 8 12 0"/><path d="M294 392q-14 0-26-4"/><path d="M330 390q6 24 2 46"/><g id="wmug"><path d="M256 360h22v30h-22z" fill="#fffdf2"/><rect x="257.5" y="361.5" width="19" height="27" fill="#f2b92b" stroke="none"/><path d="M278 368q12 4 0 16"/><path d="M254 360q5-9 11-3q5-7 13 0v3h-24z" fill="#fff"/></g><path d="M312 384v-4"/><path d="M312 384c-13-4-15-24-11-38c5-8 17-8 22 0c4 14 2 34-11 38z" fill="#fbe3d0"/><path d="M301 346c-3-14 6-20 11-20s14 6 11 20c-3-7-7-9-11-9s-8 2-11 9z" fill="#2a1c14"/><circle cx="307" cy="358" r="2" fill="#1c1c1c" stroke="none"/><circle cx="316" cy="358" r="2" fill="#1c1c1c" stroke="none"/><path d="M308 368q4 3 8 0"/></g>
+<g id="bub"><path d="M200 250L216 250L206 292Z" fill="#fff"/><rect x="140" y="212" width="235" height="44" rx="14" fill="#fff"/><text x="257" y="241" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="21" fill="#1c1c1c" stroke="none">¡Nando, otro de rubia!</text></g>
+</svg></div>
+<main>
+<header><h1>ANGUEES <span>2026</span></h1><p>Marca con un ✓ tu elección en cada categoría. Puedes votar en todas o solo en las que quieras.</p></header>
+<div class="tabs"><button id="tabv" class="tab on">Votar</button><button id="tabr" class="tab">Resultados</button></div>
+<section id="pv">
+<div id="status">Cargando…</div>
+<div id="me"><label>¿Quién eres? <select id="who"><option value="">Elige…</option></select></label></div>
+<div id="cards"></div>
+<div id="sendrow"><button id="send" disabled>Enviar mis votos</button></div>
+</section>
+<section id="pr" hidden>
+<div id="pinbox"><label>PIN <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="20"></label> <button id="seeres">Ver resultados</button></div>
+<div id="resmsg"></div><div id="resout"></div>
+</section>
+</main>
+<div id="thx" role="dialog" aria-label="Voto enviado"><div class="thxbox">
+<svg id="thxsvg" viewBox="60 190 340 340" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M90 522H330"/><g id="thxdoll"></g>
+<g id="thxbub"><path d="M232 288L258 288L209 331Z" fill="#fff"/><rect x="216" y="196" width="178" height="96" rx="18" fill="#fff"/>
+<text text-anchor="middle" font-family="Gochi Hand,cursive" font-size="24" fill="#1c1c1c" stroke="none"><tspan x="305" y="228">¡Tu voto se ha</tspan><tspan x="305" y="254">enviado</tspan><tspan x="305" y="280">correctamente!</tspan></text></g></svg>
+<button id="thxok">¡Genial!</button></div></div>
+<script>
+var SB='https://qydxcjjqmflpcutbloiu.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZHhjampxbWZscGN1dGJsb2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzOTUyNzMsImV4cCI6MjEwODk3MTI3M30.p6Yuw4W33lBx1_VUisZcv5V6asXflY_4L8c4OCcNSFk';
+var CATS=[
+{k:'marido',t:'Marido del año',n:['Nes','Chas','Fornos']},
+{k:'novio',t:'Mejor novio',n:['Adri','Xabi','Muyayo','Goni']},
+{k:'putito',t:'Putito del año',n:['Serxio','Pha','Naps']},
+{k:'actuacion',t:'Actuación nocturna',n:['Goni','Dopi','Van']},
+{k:'calvo',t:'Calvo del año',n:['Toñi','Nico','Pha']},
+{k:'anfitrion',t:'Anfitrión del año',n:['Nico','Naps','Moncho']},
+{k:'ss',t:'Premio Seguridad Social',n:['Toñi','Moncho','Serxio']},
+{k:'ruchapitis',t:'Ruchapitis',n:['Bosley','Nes','Nico']},
+{k:'pitillo',t:'Premio pitillo',n:['Van','Pha','Xabi']},
+{k:'borracho',t:'Borracho del año',n:['Serxio','Toñi','Adri']},
+{k:'sonrisa',t:'Mejor sonrisa',n:['Muyayo','Bosley','Chas']}];
+var VOT=["Nes","Chas","Fornos","Goni","Naps","Nico","Dopi","Bosley","Adri","Moncho","Muyayo","Pha","Serxio","Toñi","Van","Xabi"];
+var pick={},chips=[],locked=false,busy=false,checking=false;
+var cards=document.getElementById('cards'),st=document.getElementById('status'),who=document.getElementById('who'),send=document.getElementById('send');
+var HELP='1) Elige quién eres. 2) Toca a tu nominado en cada categoría (vuelve a tocarlo para quitar el voto). 3) Pulsa Enviar: solo puedes enviar una vez. No puedes votarte a ti mismo.';
+var DONE='¡Tus votos han sido enviados! Solo se permite un envío por persona, así que ya no se pueden cambiar.';
+async function rpc(name,args){
+  var r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args)});
+  var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));
+  return j;
+}
+VOT.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;who.appendChild(o)});
+CATS.forEach(function(c){
+  var d=document.createElement('div');d.className='card';
+  var h=document.createElement('h2');h.textContent=c.t;d.appendChild(h);
+  var w=document.createElement('div');w.className='chips';
+  c.n.forEach(function(n){
+    var b=document.createElement('button');b.className='chip';b.textContent=n;
+    b.onclick=function(){if(pick[c.k]===n)delete pick[c.k];else pick[c.k]=n;draw();save()};
+    w.appendChild(b);chips.push({c:c,n:n,b:b});
+  });
+  d.appendChild(w);cards.appendChild(d);
+});
+function draw(){
+  var me=who.value;
+  CATS.forEach(function(c){if(pick[c.k]===me)delete pick[c.k]});
+  chips.forEach(function(x){
+    var on=pick[x.c.k]===x.n,self=(me&&x.n===me);
+    x.b.className='chip'+(on?' on':'')+(self?' dis':'');
+    x.b.textContent=x.n+(on?' ✓':'')+(self?' (tú)':'');
+    x.b.disabled=!me||self||locked||busy||checking;
+  });
+  who.disabled=busy;
+  send.disabled=locked||busy||checking||!me||!Object.keys(pick).length;
+  send.textContent=locked?'Votos enviados ✓':busy?'Enviando…':'Enviar mis votos';
+}
+function save(){try{localStorage.setItem('anguees3',JSON.stringify({w:who.value,p:pick}))}catch(x){}}
+async function check(){
+  var me=who.value;locked=false;
+  if(!me){st.textContent=HELP;draw();return}
+  checking=true;draw();st.textContent='Comprobando…';
+  try{
+    locked=!!(await rpc('has_voted',{p_voter:me}));
+    st.textContent=locked?'Ya hay un voto enviado a nombre de '+me+'. Solo se permite un envío por persona.':HELP;
+  }catch(e){st.textContent='No se pudo comprobar si ya has votado. Si votas, el servidor lo comprobará igualmente.'}
+  checking=false;draw();
+}
+function showThx(){
+  var t=document.getElementById('thx'),g=document.getElementById('thxdoll');
+  if(!g.firstChild){var d=document.getElementById('doll');if(d)g.appendChild(d.cloneNode(true))}
+  t.classList.add('show');
+}
+document.getElementById('thx').onclick=function(e){if(e.target.id==='thx'||e.target.id==='thxok')this.classList.remove('show')};
+who.onchange=function(){pick={};save();check()};
+send.onclick=async function(){
+  if(locked||busy)return;
+  var me=who.value,p={};
+  CATS.forEach(function(c){if(pick[c.k]&&pick[c.k]!==me)p[c.k]=pick[c.k]});
+  busy=true;draw();st.textContent='Enviando…';
+  try{
+    await rpc('submit_votes',{p_voter:me,p_picks:p});
+    locked=true;st.textContent=DONE;showThx();
+  }catch(e){
+    if(e.message==='already_voted'){locked=true;st.textContent='Ya hay un voto enviado a nombre de '+me+'. Solo se permite un envío por persona.'}
+    else if(e.message==='self_vote')st.textContent='No puedes votarte a ti mismo.';
+    else st.textContent='No se pudo enviar. Inténtalo de nuevo en un momento.';
+  }
+  busy=false;draw();
+  st.scrollIntoView({block:'center'});
+};
+try{var sv=JSON.parse(localStorage.getItem('anguees3')||'null');if(sv&&VOT.indexOf(sv.w)>=0){who.value=sv.w;pick=sv.p||{}}}catch(x){}
+st.textContent=HELP;draw();if(who.value)check();
+/* ---- pestañas y resultados ---- */
+var pv=document.getElementById('pv'),pr=document.getElementById('pr'),tabv=document.getElementById('tabv'),tabr=document.getElementById('tabr');
+tabv.onclick=function(){pv.hidden=false;pr.hidden=true;tabv.className='tab on';tabr.className='tab'};
+tabr.onclick=function(){pv.hidden=true;pr.hidden=false;tabr.className='tab on';tabv.className='tab'};
+var resmsg=document.getElementById('resmsg'),resout=document.getElementById('resout'),pin=document.getElementById('pin');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+async function verRes(){
+  resmsg.textContent='Comprobando…';resout.textContent='';
+  var r;
+  try{r=await rpc('results',{p_pin:pin.value})}catch(e){resmsg.textContent='No se pudieron cargar los resultados.';return}
+  if(r.error==='bad_pin'){resmsg.textContent='PIN incorrecto.';return}
+  if(r.error==='too_many'){resmsg.textContent='Demasiados intentos. Espera unos minutos y vuelve a probar.';return}
+  resmsg.textContent='Han votado '+r.voted+' de '+r.total+(r.pending&&r.pending.length?'. Faltan: '+r.pending.join(', ')+'.':'. ¡Han votado todos!');
+  r.cats.forEach(function(c){
+    var card=el('div','card');card.appendChild(el('h2',null,c.t||c.title));
+    var max=Math.max.apply(null,c.counts.map(function(x){return x.c}).concat([1]));
+    var top=Math.max.apply(null,c.counts.map(function(x){return x.c}));
+    c.counts.forEach(function(x){
+      var row=el('div','rr'+(top>0&&x.c===top?' lead':''));
+      row.appendChild(el('span','n',x.n));
+      var b=el('span','b'),i=document.createElement('i');i.style.width=(100*x.c/max)+'%';b.appendChild(i);row.appendChild(b);
+      row.appendChild(el('span','c',x.c));card.appendChild(row);
+    });
+    resout.appendChild(card);
+  });
+}
+document.getElementById('seeres').onclick=verRes;
+pin.onkeydown=function(e){if(e.key==='Enter')verRes()};
+</script>
+<script>
+(function(){var i=document.getElementById('intro');if(!i)return;var done=false;function go(){if(done)return;done=true;i.classList.add('open');setTimeout(function(){i.remove()},1000)}
+i.onclick=go;setTimeout(go,3200)})();
+</script>
+</body></html>

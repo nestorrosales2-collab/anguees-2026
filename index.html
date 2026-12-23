@@ -129,7 +129,7 @@ td small{display:block;font-size:.8rem;color:var(--mut);line-height:1;min-height
 <g id="bub"><path d="M200 250L216 250L206 292Z" fill="#fff"/><rect x="140" y="212" width="235" height="44" rx="14" fill="#fff"/><text x="257" y="241" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="21" fill="#1c1c1c" stroke="none">¡Nando, otro de rubia!</text></g>
 </svg></div>
 <main>
-<header><h1>ANGUEES <span>2026</span></h1><p>Marca con un ✓ tu elección en cada categoría. Puedes votar en todas o solo en las que quieras.</p></header>
+<header><h1>ANGUEES <span>2026</span></h1><p>Marca con un ✓ tu elección en todas las categorías para poder enviar tus votos.</p></header>
 <div class="tabs"><button id="tabv" class="tab on">Votar</button><button id="tabr" class="tab">Resultados</button></div>
 <section id="pv">
 <div id="status">Cargando…</div>
@@ -164,7 +164,7 @@ var CATS=[
 var VOT=["Nes","Chas","Fornos","Goni","Naps","Nico","Dopi","Bosley","Adri","Moncho","Muyayo","Pha","Serxio","Toñi","Van","Xabi"];
 var pick={},chips=[],locked=false,busy=false,checking=false;
 var cards=document.getElementById('cards'),st=document.getElementById('status'),who=document.getElementById('who'),send=document.getElementById('send');
-var HELP='1) Elige quién eres. 2) Toca a tu nominado en cada categoría (vuelve a tocarlo para quitar el voto). 3) Pulsa Enviar: solo puedes enviar una vez. No puedes votarte a ti mismo.';
+var HELP='1) Elige quién eres. 2) Toca a tu nominado en TODAS las categorías (es obligatorio votar en todas). 3) Pulsa Enviar: solo puedes enviar una vez. No puedes votarte a ti mismo.';
 var DONE='¡Tus votos han sido enviados! Solo se permite un envío por persona, así que ya no se pueden cambiar.';
 async function rpc(name,args){
   var r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args)});
@@ -194,8 +194,13 @@ function draw(){
     x.b.disabled=!me||self||locked||busy||checking;
   });
   who.disabled=busy;
-  send.disabled=locked||busy||checking||!me||!Object.keys(pick).length;
-  send.textContent=locked?'Votos enviados ✓':busy?'Enviando…':'Enviar mis votos';
+  var votedCount=Object.keys(pick).length;
+  var missing=CATS.length-votedCount;
+  send.disabled=locked||busy||checking||!me||missing>0;
+  if(locked){send.textContent='Votos enviados ✓';}
+  else if(busy){send.textContent='Enviando…';}
+  else if(me&&missing>0){send.textContent='Falta'+(missing===1?' ':'n ')+missing+' categoría'+(missing===1?'':'s')+' por votar';}
+  else{send.textContent='Enviar mis votos';}
 }
 function save(){try{localStorage.setItem('anguees3',JSON.stringify({w:who.value,p:pick}))}catch(x){}}
 async function check(){
@@ -219,6 +224,11 @@ send.onclick=async function(){
   if(locked||busy)return;
   var me=who.value,p={};
   CATS.forEach(function(c){if(pick[c.k]&&pick[c.k]!==me)p[c.k]=pick[c.k]});
+  if(Object.keys(p).length<CATS.length){
+    st.textContent='Debes votar en todas las categorías antes de enviar.';
+    st.scrollIntoView({block:'center'});
+    return;
+  }
   busy=true;draw();st.textContent='Enviando…';
   try{
     await rpc('submit_votes',{p_voter:me,p_picks:p});
